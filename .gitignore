@@ -1,0 +1,15 @@
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+
+# never commit secrets or model files
+.env
+*.key
+*.safetensors
+*.ckpt
+*.gguf
+*.pt
+*.pth
