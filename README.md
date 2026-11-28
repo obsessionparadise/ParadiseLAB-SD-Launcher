@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://colab.research.google.com/github/ParadiseLAB-SD-Launcher/ParadiseLAB-SD-Launcher/blob/main/SD_Multi_WebUI_Launcher_v3.ipynb">
+  <a href="https://colab.research.google.com/github/obsessionparadise/ParadiseLAB-SD-Launcher/blob/main/SD_Multi_WebUI_Launcher_v3.ipynb">
     <img src="assets/open-in-colab.svg" alt="Open in Colab" width="560">
   </a>
 </p>
