@@ -92,6 +92,42 @@ Pick one action from the list:
 
 The destructive actions (Delete, Full Wipe, Terminate) only run if you tick the confirm box.
 
+## How it compares to other launchers
+
+There are several good Stable Diffusion notebooks. They aim at different needs, so here is a fair side-by-side to help you choose. It is based on each project's public README, wiki and code as of November 2026. Projects change, so check their pages for the latest.
+
+| | **ParadiseLAB Launcher** (this repo) | [**segsmaker**](https://github.com/gutris1/segsmaker) | [**fast-stable-diffusion**](https://github.com/TheLastBen/fast-stable-diffusion) | [**camenduru colabs**](https://github.com/camenduru/stable-diffusion-webui-colab) |
+|---|---|---|---|---|
+| **WebUIs** | ComfyUI, Forge Neo, Forge Classic, A1111, SD.Next, InvokeAI | A1111, Forge, ReForge, Forge Classic, Forge Neo, ComfyUI, SwarmUI | A1111, ComfyUI, plus DreamBooth training | Mostly A1111, in many one-model notebooks |
+| **Platforms** | Google Colab | Google Colab, Kaggle, SageMaker Studio Lab | Colab (Pro-oriented), RunPod, Paperspace | Google Colab |
+| **How you use it** | One notebook, form fields, 7 cells | Click-to-choose widget panel | Separate notebook per tool | One notebook per model |
+| **Public link options** | Cloudflare, Pinggy, ngrok, zrok, Gradio, or several at once | Cloudflare, Pinggy, ngrok, zrok | Not the focus | Not the focus |
+| **Your own ComfyUI nodes from GitHub** | Yes, from the repo's `custom_nodes/` folder | Not listed in its README | Not listed | Not listed |
+| **Built-in maintenance (repair, backup, update, clean-up)** | Yes, Cell 7 | Not listed in its README | Not listed | Not listed |
+| **Training (DreamBooth)** | No | No | Yes | Some notebooks |
+| **Project age and community** | New | Active since 2023, 1,000+ commits, Discord, Discussions | One of the best-known, 7,000+ stars | Large, very widely forked, older |
+| **License** | MIT | MIT | MIT | Unlicense |
+
+"Not listed" means I could not find it in that project's public README or wiki. It may still exist. If you know better, please open an issue and I will correct this table.
+
+### Where this repo is a good fit
+- You want **InvokeAI or SD.Next**, which the other launchers above do not list.
+- You use **ComfyUI** and want your own custom nodes installed automatically from GitHub.
+- You want **maintenance tools** in the same notebook: repair, backup and restore, update, clear caches, kill a stuck process.
+- You want automatic launch settings chosen from your GPU and RAM, and a result log that folds into one line.
+- You are on a **T4** and want to try the optional SageAttention / FlashAttention builds, which are tested before they are switched on.
+
+### Where another launcher may suit you better
+- **segsmaker** if you use **ReForge or SwarmUI**, or want to run on **Kaggle or SageMaker Studio Lab**. Its code also appears to download a prebuilt Python environment, which can make installs faster than building one from scratch. It has a longer track record and an active Discord.
+- **fast-stable-diffusion** if you want to **train** (DreamBooth), or you work on RunPod or Paperspace.
+- **camenduru colabs** if you want a simple, single-purpose notebook for one specific model.
+
+### Honest limits of this repo
+- It is **new**. It has been tested on fewer Colab setups than long-running projects, so please report anything that breaks.
+- It targets **Google Colab only** for now.
+- The first install builds the Python environment on the spot (PyTorch and dependencies), so it can take longer than a prebuilt environment. Re-runs skip what is already installed.
+- Some WebUIs (for example Z-Image and Krea 2 support) need the newer ones: ComfyUI, Forge Neo or SD.Next.
+
 ## Your own ComfyUI custom nodes
 
 Drop your nodes into the [`custom_nodes/`](custom_nodes) folder of this repository. When you install ComfyUI (Cell 1) they are downloaded from GitHub and installed automatically - no manual copying. Details and rules are in [`custom_nodes/README.md`](custom_nodes/README.md).
