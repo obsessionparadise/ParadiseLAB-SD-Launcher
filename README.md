@@ -46,6 +46,7 @@ One notebook that installs, configures and launches a Stable Diffusion WebUI on 
 - **Your own custom nodes.** Put them in the `custom_nodes/` folder of this repo and they are installed into ComfyUI for you. See [`custom_nodes/README.md`](custom_nodes/README.md).
 - **Speed boosters for T4 (ComfyUI).** SageAttention and FlashAttention can be built for you. They are tested first and only switched on if they really work and are fast enough. The finished build can be saved on Drive so the next session skips the long build.
 - **Swap file.** Adds extra "slow memory" on disk to help stop the dreaded "Killed" out-of-memory crash.
+- **Tunnels downloaded up front.** Cloudflare, Pinggy, ngrok, zrok and Gradio's share tunnel are all fetched here, so launching later doesn't wait for any download. If one can't be downloaded, Cell 6 simply tries again when you pick it.
 - **Disk cleaner.** Deletes leftover download copies after installing, to free several GB.
 - **No double work.** Run a cell twice and it won't download again what is already installed.
 - **Wrong-box warning.** If you tick an add-on for a different WebUI (for example a Forge add-on while installing ComfyUI), it is skipped and you get a clear notice.
@@ -59,7 +60,7 @@ One notebook that installs, configures and launches a Stable Diffusion WebUI on 
 - **Auto-backup.** Saves your models every N minutes while ComfyUI runs (0 = off).
 
 ### Cell 3 and 4 - Choose and download models
-- **Ready-made models.** Z-Image Turbo, SAM, Krea 2 (FP8 or GGUF) and SRPO Flux GGUF (the text encoders and VAE it needs come along).
+- **Ready-made models.** Z-Image Turbo, Krea 2 (FP8 or GGUF) and SRPO Flux GGUF (the text encoders and VAE it needs come along). For ComfyUI, the SAM model that Impact Pack needs is downloaded automatically in the background - nothing to tick.
 - **SDXL checkpoints.** Illustrious XL, Animagine XL and WAI Illustrious.
 - **Your own links.** Paste links for checkpoints, LoRAs, VAEs, upscalers, text encoders, ADetailer models and Ultralytics models. Hugging Face, CivitAI, direct links and Drive paths all work.
 - **Smart downloading.** Fast downloads, a disk-space check first, retries when a link fails, and files you already have are skipped. Models go to the right folder for the WebUI you chose.
@@ -70,7 +71,7 @@ One notebook that installs, configures and launches a Stable Diffusion WebUI on 
 - **Discord or Telegram message** when your link is ready, so you can walk away while it starts.
 
 ### Cell 6 - Launch
-- Starts your WebUI, opens the public link(s) and prints them in one clear box.
+- Starts your WebUI and prints your public link(s) in one clear box. The tunnels were already downloaded in Cell 1, so there is no waiting for them.
 - If it crashes, it tries again (up to 3 times) and tells you the likely reason, for example running out of RAM.
 - Press Stop to shut it down cleanly.
 
