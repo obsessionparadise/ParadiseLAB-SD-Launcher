@@ -63,6 +63,7 @@ One notebook that installs, configures and launches a Stable Diffusion WebUI on 
 - **Ready-made models.** Z-Image Turbo, Krea 2 (FP8 or GGUF) and SRPO Flux GGUF (the text encoders and VAE it needs come along). For ComfyUI, the SAM model that Impact Pack needs is downloaded automatically in the background - nothing to tick.
 - **SDXL checkpoints.** Illustrious XL, Animagine XL and WAI Illustrious.
 - **Your own links.** Paste links for checkpoints, LoRAs, VAEs, upscalers, text encoders, ADetailer models and Ultralytics models. Hugging Face, CivitAI, direct links and Drive paths all work.
+- **Segmentation models (YOLO).** Choose *Essentials* or *Everything* and the segmentation models from [Anzhc/Anzhcs_YOLOs](https://huggingface.co/Anzhc/Anzhcs_YOLOs) (faces, eyes, head+hair, and more) are downloaded into the right folder for your WebUI: ComfyUI `models/ultralytics/segm`, A1111 and Forge `models/adetailer`, SD.Next `models/yolo`. For ComfyUI they are also added to the Impact Subpack whitelist so they load. Weights licence: AGPL-3.0.
 - **Smart downloading.** Fast downloads, a disk-space check first, retries when a link fails, and files you already have are skipped. Models go to the right folder for the WebUI you chose.
 - **Heads-up.** Z-Image and Krea 2 only run on newer WebUIs (ComfyUI, Forge Neo, SD.Next). On the others, the notebook skips them and tells you.
 
@@ -128,6 +129,13 @@ There are several good Stable Diffusion notebooks. They aim at different needs, 
 - It targets **Google Colab only** for now.
 - The first install builds the Python environment on the spot (PyTorch and dependencies), so it can take longer than a prebuilt environment. Re-runs skip what is already installed.
 - Some WebUIs (for example Z-Image and Krea 2 support) need the newer ones: ComfyUI, Forge Neo or SD.Next.
+
+## Safety and trust
+
+- **Delete WebUI** and **Full Wipe** only ever act on the WebUI's own folder inside `/content`. They refuse anything else (Google Drive, `/content` itself, a symlink) and say so, and a failed delete is reported as a failure.
+- Custom nodes from your GitHub repo run their `requirements.txt`: only point the launcher at a repository you control or fully trust.
+- Prefer Colab Secrets over typing tokens into the form (see below).
+- A full list of what was audited, fixed and deliberately left alone is in [`AUDIT_REPORT.md`](AUDIT_REPORT.md); changes are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Your own ComfyUI custom nodes
 
